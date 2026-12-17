@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9e067855-ada0-4bb2-b0c1-22fdf70932eb
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NoraDesk — Twoja codzienna perspektywa</title>
+  <!-- Tailwind CSS -->
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=lKuZvwYkwTWufEbcdhepodu2A83ADa3fTfVxjPLhLceZWIrS8Qat1Iyxj4sq9F3SkOuqO72UlHDHxkNezS7YtA" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1A2B4C',
+              light: '#243A63',
+              dark: '#121E36'
+            },
+            terracotta: {
+              DEFAULT: '#D47A55',
+              dark: '#B9623E',
+              soft: '#F5E4DA'
+            },
+            cream: {
+              DEFAULT: '#F8F5EE',
+              card: '#FFFFFF',
+              warm: '#EFE6DA'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #EFEAE0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Ramka mobilna na komputerze, pełny ekran na telefonie */
+    .app-shell {
+      max-width: 412px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #F8F5EE;
+      box-shadow: 0 24px 60px rgba(26, 43, 76, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Telefon: kontener na całą szerokość ekranu, bez marginesów, ramek i limitu szerokości */
+    @media (max-width: 479px) {
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .app-shell {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+    /* Dodatkowy odstęp na dole, aby plakietka Netlify niczego nie zasłaniała */
+    .bottom-nav {
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+    .main-content {
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+    .toast-offset {
+      bottom: calc(68px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 480px) {
+      body {
+        padding: 18px 0;
+      }
+      .app-shell {
+        min-height: calc(100vh - 36px);
+        max-height: 900px;
+        border-radius: 34px;
+        overflow: hidden;
+        border: 1px solid rgba(26, 43, 76, 0.08);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .nora-ai-card {
+      background: linear-gradient(135deg, #FBF3EA 0%, #F4E4D7 100%);
+      border: 1px solid rgba(212, 122, 85, 0.28);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.22s ease-out forwards;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================= GÓRNY PASEK (#1A2B4C) ================= -->
+    <header class="bg-navy text-white sticky top-0 z-30 shrink-0 shadow-sm">
+      <!-- Wiersz 1: Logo + NoraDesk + Lupa + Profil -->
+      <div class="flex items-center justify-between px-4 pt-3.5 pb-2.5">
+        <button id="brandBtn" class="flex items-center gap-2.5 focus:outline-none text-left">
+          <img
+            src="logo-noradesk.png"
+            alt="NoraDesk"
+            width="32"
+            height="32"
+            class="h-8 w-8 shrink-0 object-contain"
+          />
+          <span class="text-[21px] font-bold tracking-tight text-white">NoraDesk</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Lupa wyszukiwarki -->
+          <button id="searchToggleBtn" class="w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10 transition-colors" aria-label="Szukaj">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </button>
+
+          <!-- Ikona profilu (przenosi do Ustawień) -->
+          <button id="profileBtn" class="w-9 h-9 rounded-full bg-cream border-2 border-white/80 flex items-center justify-center overflow-hidden shadow-sm hover:opacity-90 transition-opacity" aria-label="Profil i ustawienia">
+            <svg viewBox="0 0 36 36" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" fill="#F8F5EE"/>
+              <circle cx="18" cy="14" r="6" fill="#1A2B4C"/>
+              <path d="M7 32C7 25.5 11.9 21 18 21C24.1 21 29 25.5 29 32" fill="#1A2B4C"/>
+              <path d="M13 13C13 9.5 15.2 7.5 18 7.5C20.8 7.5 23 9.5 23 13" fill="#D47A55"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rozwijany pasek wyszukiwania -->
+      <div id="searchBarWrap" class="hidden px-4 pb-2.5">
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Szukaj artykułów, źródeł..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/15 border border-white/20 text-sm text-white placeholder:text-white/60 focus:outline-none focus:bg-white/20"
+          />
+          <svg class="w-4 h-4 text-white/70 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-sm">✕</button>
+        </div>
+      </div>
+
+      <!-- Poziomo przewijany pasek kategorii -->
+      <nav id="categoryNav" class="flex items-center gap-2 px-4 pb-3 pt-1 overflow-x-auto no-scrollbar" aria-label="Kategorie">
+        <!-- Generowane w JS -->
+      </nav>
+    </header>
+
+    <!-- ================= GŁÓWNA ZAWARTOŚĆ ================= -->
+    <main id="mainContent" class="main-content flex-1 px-4 pt-4 space-y-4 overflow-y-auto no-scrollbar">
+      <!-- Dynamiczny widok generowany w JS -->
+    </main>
+
+    <!-- ================= DOLNY PASEK NAWIGACJI (#1A2B4C) ================= -->
+    <nav class="bottom-nav sticky bottom-0 z-30 bg-navy text-white border-t border-white/10 shrink-0" aria-label="Nawigacja główna">
+      <div class="grid grid-cols-5 h-[68px]">
+        <button data-nav="news" class="nav-item flex flex-col items-center justify-center gap-1 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          <span class="nav-label text-[10px] font-medium">Wiadomości</span>
+        </button>
+
+        <button data-nav="regions" class="nav-item flex flex-col items-center justify-center gap-1 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="nav-label text-[10px] font-medium">Regiony</span>
+        </button>
+
+        <button data-nav="ai" class="nav-item flex flex-col items-center justify-center gap-1 transition-colors">
+          <img src="logo-nora-ai.png" alt="Nora AI" class="w-6 h-6 object-contain rounded" />
+          <span class="nav-label text-[10px] font-medium">Nora AI</span>
+        </button>
+
+        <button data-nav="saved" class="nav-item flex flex-col items-center justify-center gap-1 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+          <span class="nav-label text-[10px] font-medium">Zapisane</span>
+        </button>
+
+        <button data-nav="settings" class="nav-item flex flex-col items-center justify-center gap-1 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="nav-label text-[10px] font-medium">Ustawienia</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ================= MODAL CZYTANIA ARTYKUŁU ================= -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-sm">
+      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-[380px] max-h-[88vh] flex flex-col overflow-hidden animate-fade-up border border-navy/10">
+        <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-terracotta/25 flex items-center justify-center text-base shrink-0">🦉</span>
+            <h3 id="infoModalTitle" class="font-bold text-sm truncate">NoraDesk</h3>
+          </div>
+          <button id="closeInfoModalBtn" class="text-white/70 hover:text-white text-xl leading-none ml-2">✕</button>
+        </div>
+        <div class="p-5 space-y-3 overflow-y-auto flex-1">
+          <div id="infoModalBody" class="text-sm text-navy/90 leading-relaxed space-y-2.5"></div>
+          <button id="okInfoModalBtn" class="w-full py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors">
+            Gotowe
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POWIADOMIENIE TOAST -->
+    <div id="toast" class="toast-offset hidden fixed left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-terracotta/60 whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. LOKALNE LOGO: Nora AI (logo-nora-ai.png)
+     *************************************************************************/
+    const NORA_AI_IMG = `
+      <img
+        src="logo-nora-ai.png"
+        alt="Nora AI"
+        width="56"
+        height="56"
+        class="w-14 h-14 shrink-0 object-contain drop-shadow-sm"
+      />
+    `;
+
+    /*************************************************************************
+     * 2. SŁOWNIK WIELOJĘZYCZNY (PL / DE / EN)
+     *************************************************************************/
+    const I18N = {
+      pl: {
+        searchPlaceholder: 'Szukaj artykułów, źródeł...',
+        cats: {
+          all: 'Wszystko',
+          hajnowka: 'Hajnówka & Region',
+          akwarystyka: 'Akwarystyka',
+          swiat: 'Świat',
+          sport: 'Sport',
+          pasje: 'Pasje 🦊'
+        },
+        nav: {
+          news: 'Wiadomości',
+          regions: 'Regiony',
+          ai: 'Nora AI',
+          saved: 'Zapisane',
+          settings: 'Ustawienia'
+        },
+        aiCardTitle: 'Nora AI • Twoja asystentka',
+        aiCardText: 'Cześć! Przygotowałam dla Ciebie poranny skrót z regionu i pasji.',
+        aiBtn1: 'Podsumuj Hajnówkę',
+        aiBtn2: 'Co nowego w akwarystyce?',
+        emptySavedTitle: 'Brak zapisanych artykułów',
+        emptySavedDesc: 'Kliknij ikonę zakładki przy dowolnym artykule, aby wrócić do niego później.',
+        emptyFilterTitle: 'Nie znaleziono artykułów',
+        emptyFilterDesc: 'Spróbuj wybrać inną kategorię lub zmienić hasło wyszukiwania.',
+        regionsTitle: 'Twoje regiony',
+        regionsSub: 'Wiadomości z Podlasia (Hajnówka, Białowieża 🦬) oraz NRW (Wesseling, Köln, Bonn).',
+        regionAll: 'Wszystkie',
+        regionPl: 'Podlasie 🦬',
+        regionDe: 'NRW (Wesseling / Köln / Bonn)',
+        readSource: 'Czytaj źródło',
+        translateBtn: 'Przetłumacz (AI)',
+        translatedBadge: 'Tłumaczenie AI',
+        saveBtn: 'Zapisz',
+        savedBtn: 'Zapisano',
+        aiPageTitle: 'Nora AI • Twoja asystentka',
+        aiPageSub: 'Wybierz szybki temat lub zapytaj o poranny skrót.',
+        aiInputPlaceholder: 'Zapytaj Norę o wiadomości...',
+        aiSend: 'Wyślij',
+        settingsTitle: 'Ustawienia',
+        settingsLangTitle: 'Język aplikacji',
+        settingsSheetTitle: 'Arkusz Google (CSV)',
+        settingsSheetDesc: 'Wklej link CSV z Arkusza Google (Plik → Udostępnij → Opublikuj w internecie → Artykuły → CSV).',
+        settingsSaveBtn: 'Połącz arkusz',
+        settingsDemoBtn: 'Przywróć dane demo',
+        badgeLive: 'Połączono z Arkuszem Google',
+        badgeDemo: 'Dane demo',
+        savedToastAdd: 'Zapisano w zakładkach!',
+        savedToastRem: 'Usunięto z zapisanych.'
+      },
+      de: {
+        searchPlaceholder: 'Artikel, Quellen suchen...',
+        cats: {
+          all: 'Alle',
+          hajnowka: 'Hajnówka & Region',
+          akwarystyka: 'Aquaristik',
+          swiat: 'Welt',
+          sport: 'Sport',
+          pasje: 'Leidenschaften 🦊'
+        },
+        nav: {
+          news: 'News',
+          regions: 'Regionen',
+          ai: 'Nora AI',
+          saved: 'Gespeichert',
+          settings: 'Einstell.'
+        },
+        aiCardTitle: 'Nora AI • Deine Assistentin',
+        aiCardText: 'Hallo! Ich habe deinen Morgenüberblick aus Region und Hobbys vorbereitet.',
+        aiBtn1: 'Hajnówka zusammenfassen',
+        aiBtn2: 'Neues aus der Aquaristik?',
+        emptySavedTitle: 'Keine gespeicherten Artikel',
+        emptySavedDesc: 'Tippe auf das Lesezeichen-Symbol, um Artikel hier zu sichern.',
+        emptyFilterTitle: 'Keine Artikel gefunden',
+        emptyFilterDesc: 'Wähle eine andere Kategorie oder ändere deinen Suchbegriff.',
+        regionsTitle: 'Deine Regionen',
+        regionsSub: 'Lokale News aus Podlasie (Hajnówka, Białowieża 🦬) und NRW (Wesseling, Köln, Bonn).',
+        regionAll: 'Alle',
+        regionPl: 'Podlasie 🦬',
+        regionDe: 'NRW (Wesseling / Köln / Bonn)',
+        readSource: 'Quelle lesen',
+        translateBtn: 'Übersetzen (AI)',
+        translatedBadge: 'KI-Übersetzung',
+        saveBtn: 'Speichern',
+        savedBtn: 'Gespeichert',
+        aiPageTitle: 'Nora AI • Assistentin',
+        aiPageSub: 'Wähle ein Thema oder frag nach deinem Tagesüberblick.',
+        aiInputPlaceholder: 'Frag Nora nach Nachrichten...',
+        aiSend: 'Senden',
+        settingsTitle: 'Einstellungen',
+        settingsLangTitle: 'App-Sprache',
+        settingsSheetTitle: 'Google Sheet (CSV)',
+        settingsSheetDesc: 'Füge den CSV-Link ein (Datei → Teilen → Im Web veröffentlichen → Artykuły → CSV).',
+        settingsSaveBtn: 'Sheet verbinden',
+        settingsDemoBtn: 'Demo-Daten laden',
+        badgeLive: 'Verbunden mit Google Sheet',
+        badgeDemo: 'Demo-Daten',
+        savedToastAdd: 'Gespeichert!',
+        savedToastRem: 'Entfernt.'
+      },
+      en: {
+        searchPlaceholder: 'Search articles, sources...',
+        cats: {
+          all: 'All',
+          hajnowka: 'Hajnówka & Region',
+          akwarystyka: 'Aquaristics',
+          swiat: 'World',
+          sport: 'Sport',
+          pasje: 'Passions 🦊'
+        },
+        nav: {
+          news: 'News',
+          regions: 'Regions',
+          ai: 'Nora AI',
+          saved: 'Saved',
+          settings: 'Settings'
+        },
+        aiCardTitle: 'Nora AI • Your Assistant',
+        aiCardText: 'Hi! I prepared your morning digest from your regions and passions.',
+        aiBtn1: 'Summarize Hajnówka',
+        aiBtn2: 'Aquaristics updates?',
+        emptySavedTitle: 'No saved articles yet',
+        emptySavedDesc: 'Tap the bookmark icon on any story to save it for later.',
+        emptyFilterTitle: 'No articles found',
+        emptyFilterDesc: 'Try another category pill or clear your search.',
+        regionsTitle: 'Your Regions',
+        regionsSub: 'Local stories from Podlasie (Hajnówka, Białowieża 🦬) and NRW (Wesseling, Köln, Bonn).',
+        regionAll: 'All',
+        regionPl: 'Podlasie 🦬',
+        regionDe: 'NRW (Wesseling / Köln / Bonn)',
+        readSource: 'Read source',
+        translateBtn: 'Translate (AI)',
+        translatedBadge: 'AI Translation',
+        saveBtn: 'Save',
+        savedBtn: 'Saved',
+        aiPageTitle: 'Nora AI • Assistant',
+        aiPageSub: 'Pick a topic or ask for your quick morning briefing.',
+        aiInputPlaceholder: 'Ask Nora about the news...',
+        aiSend: 'Send',
+        settingsTitle: 'Settings',
+        settingsLangTitle: 'App Language',
+        settingsSheetTitle: 'Google Sheet (CSV)',
+        settingsSheetDesc: 'Paste the CSV URL (File → Share → Publish to web → Artykuły → CSV).',
+        settingsSaveBtn: 'Connect sheet',
+        settingsDemoBtn: 'Restore demo data',
+        badgeLive: 'Connected to Google Sheet',
+        badgeDemo: 'Demo data',
+        savedToastAdd: 'Saved to bookmarks!',
+        savedToastRem: 'Removed from saved.'
+      }
+    };
+
+    /*************************************************************************
+     * 3. DANE DEMO
+     *************************************************************************/
+    const DEMO_ARTICLES = [
+      {
+        id: 'a1',
+        title: 'Nowe ścieżki i wydarzenia w Puszczy Białowieskiej – co planuje region?',
+        badge: 'HAJNÓWKA • REGION',
+        catKey: 'hajnowka',
+        source: 'Kurier Podlaski',
+        time: '2 godz. temu',
+        icon: '🦬',
+        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85',
+        link: 'https://example.com/hajnowka-puszcza',
+        summary: 'Wiosną otwarte zostaną nowe trasy edukacyjne i spacerowe w okolicach Hajnówki i Białowieży. Leśnicy i samorząd zapowiadają cykl rodzinnych wydarzeń przyrodniczych oraz spotkania o ochronie żubra i naturalnych lasów Podlasia.',
+        translations: {
+          de: 'Im Frühjahr werden rund um Hajnówka und Białowieża neue Lehr- und Wanderwege eröffnet. Förster und Gemeinde kündigen familienfreundliche Naturveranstaltungen zum Schutz der Wisente in Podlasie an.',
+          en: 'New educational and walking trails will open around Hajnówka and Białowieża this spring, featuring family nature events focused on European bison conservation in Podlasie.'
+        }
+      },
+      {
+        id: 'a2',
+        title: 'Jak założyć pierwsze akwarium biotopowe w domu? Praktyczny przewodnik',
+        badge: 'AKWARYSTYKA • PASJA',
+        catKey: 'akwarystyka',
+        source: 'Magazyn Akwarium',
+        time: '4 godz. temu',
+        icon: '🦊',
+        image: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80',
+        link: 'https://example.com/akwarium-biotopowe',
+        summary: 'Dobór naturalnego podłoża, korzeni oraz spokojnej obsady ryb to klucz do stabilnego zbiornika biotopowego w domowym salonie. W poradniku omawiamy parametry wody, filtrację i oświetlenie.',
+        translations: {
+          de: 'Die Wahl von natürlichem Bodengrund, Wurzeln und ruhigem Fischbesatz ist der Schlüssel zu einem stabilen Biotop-Aquarium im Wohnzimmer.',
+          en: 'Choosing natural substrate, driftwood, and calm fish species is the key to a stable biotope aquarium in your living room.'
+        }
+      },
+      {
+        id: 'a3',
+        title: 'Zimowe zwyczaje lisa rudego w europejskich lasach',
+        badge: 'PRZYRODA • PASJA',
+        catKey: 'pasje',
+        source: 'National Geographic',
+        time: '5 godz. temu',
+        icon: '🦊',
+        image: 'https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=600&q=80',
+        link: 'https://example.com/lis-zima',
+        summary: 'Grudniowe fotografie pokazują, jak lis radzi sobie ze śniegiem i krótkim dniem oraz dlaczego tak chętnie poluje o zmierzchu w pobliżu leśnych polan.',
+        translations: {
+          de: 'Dezember-Aufnahmen zeigen, wie der Rotfuchs mit Schnee und kurzen Tagen zurechtkommt und warum er in der Dämmerung auf Waldlichtungen jagt.',
+          en: 'December photography shows how the red fox adapts to snow and short winter days while hunting at dusk near forest clearings.'
+        }
+      },
+      {
+        id: 'a4',
+        title: 'Neue Rad- und Uferwege zwischen Wesseling, Köln und Bonn eröffnet',
+        badge: 'NRW • WESSELING',
+        catKey: 'nrw',
+        source: 'WDR Aktuell',
+        time: '6 godz. temu',
+        icon: '',
+        image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80',
+        link: 'https://example.com/wesseling-nrw',
+        summary: 'Entlang des Rheins laden erneuerte Abschnitte zu entspannten Spaziergängen und Fahrradtouren zwischen Wesseling, Bonn und der Kölner Südstadt ein.',
+        translations: {
+          pl: 'Wzdłuż Renu odnowione odcinki tras pieszych i rowerowych łączą Wesseling, Bonn oraz południową część Kolonii.',
+          en: 'Renewed riverside sections along the Rhine invite relaxed walks and bike rides between Wesseling, Bonn, and southern Cologne.'
+        }
+      },
+      {
+        id: 'a5',
+        title: 'Nowe połączenia nocnych pociągów w Europie na sezon 2027',
+        badge: 'ŚWIAT',
+        catKey: 'swiat',
+        source: 'BBC World',
+        time: '8 godz. temu',
+        icon: '',
+        image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=600&q=80',
+        link: 'https://example.com/night-trains',
+        summary: 'Koleje europejskie zapowiadają cichsze składy sypialne łączące Polskę, Niemcy i Austrię jako wygodną alternatywę dla krótkich lotów.',
+        translations: {
+          de: 'Europäische Bahngesellschaften kündigen leisere Schlafwagen zwischen Polen, Deutschland und Österreich an.',
+          en: 'European rail operators announce quieter sleeper trains linking Poland, Germany, and Austria.'
+        }
+      },
+      {
+        id: 'a6',
+        title: 'Bundesliga i Ekstraklasa: najciekawsze momenty przed przerwą zimową',
+        badge: 'SPORT',
+        catKey: 'sport',
+        source: 'Przegląd Sportowy',
+        time: '1 dzień temu',
+        icon: '',
+        image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80',
+        link: 'https://example.com/sport-zima',
+        summary: 'Przegląd najważniejszych spotkań, niespodzianek w tabeli oraz młodych zawodników, którzy błysnęli tej jesieni.',
+        translations: {
+          de: 'Ein Rückblick auf die wichtigsten Spiele, Überraschungen in der Tabelle und junge Talente dieses Herbstes.',
+          en: 'A roundup of the biggest matches, table surprises, and young standouts from this autumn.'
+        }
+      }
+    ];
+
+    /*************************************************************************
+     * 4. STAN APLIKACJI
+     *************************************************************************/
+    const KEYS = {
+      LANG: 'noradesk_lang',
+      SAVED: 'noradesk_saved_ids',
+      CSV: 'noradesk_csv_url'
+    };
+
+    const state = {
+      lang: localStorage.getItem(KEYS.LANG) || 'pl',
+      activeNav: 'news',      // news | regions | ai | saved | settings
+      activeCat: 'all',       // all | hajnowka | akwarystyka | swiat | sport | pasje
+      regionFilter: 'all',    // all | hajnowka | nrw
+      search: '',
+      searchOpen: false,
+      articles: [...DEMO_ARTICLES],
+      isLive: false,
+      savedIds: new Set(JSON.parse(localStorage.getItem(KEYS.SAVED) || '["a2"]')),
+      aiMessages: [
+        { from: 'ai', text: 'Cześć! Jestem Nora AI 🦉. Wybierz jeden ze skrótów albo zapytaj mnie o Hajnówkę, akwarystykę czy region NRW.' }
+      ]
+    };
+
+    /*************************************************************************
+     * 5. FUNKCJE POMOCNICZE
+     *************************************************************************/
+    function escapeHtml(s = '') {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openModal(title, htmlBody) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').innerHTML = htmlBody;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    function openArticleModal(articleId) {
+      const article = state.articles.find(a => a.id === articleId);
+      if (!article) return;
+      const t = I18N[state.lang];
+      const isSaved = state.savedIds.has(article.id);
+      const fallback = 'https://placehold.co/800x480/1A2B4C/F8F5EE?text=NoraDesk';
+      const translatedText = (article.translations && article.translations[state.lang])
+        ? article.translations[state.lang]
+        : article.summary;
+
+      const html = `
+        <div class="space-y-3">
+          <img
+            src="${escapeHtml(article.image)}"
+            alt="${escapeHtml(article.title)}"
+            onerror="this.onerror=null;this.src='${fallback}';"
+            class="w-full h-44 object-cover rounded-2xl border border-navy/10"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold tracking-wide uppercase">
+              ${escapeHtml(article.badge)} ${article.icon ? `<span>${article.icon}</span>` : ''}
+            </span>
+            <span class="text-[11px] text-navy/55 font-medium">${escapeHtml(article.source)} • ${escapeHtml(article.time)}</span>
+          </div>
+          <h4 class="text-base font-bold text-navy leading-snug">${escapeHtml(article.title)}</h4>
+          <p class="text-[13.5px] text-navy/85 leading-relaxed">${escapeHtml(article.summary)}</p>
+          <div id="modalTranslatedBox" class="hidden p-3 rounded-xl bg-cream border border-terracotta/30 text-[13px] text-navy leading-relaxed">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-terracotta mb-1">${escapeHtml(t.translatedBadge)} (${state.lang.toUpperCase()})</div>
+            <p>${escapeHtml(translatedText)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="modalTranslateBtn" class="flex-1 py-2 px-3 rounded-xl bg-cream hover:bg-cream-warm text-navy border border-navy/15 text-xs font-semibold transition-colors">
+              ✨ ${escapeHtml(t.translateBtn)}
+            </button>
+            <button id="modalSaveBtn" class="py-2 px-3 rounded-xl ${isSaved ? 'bg-terracotta text-white' : 'bg-cream text-navy border border-navy/15'} text-xs font-semibold transition-colors">
+              🔖 ${isSaved ? escapeHtml(t.savedBtn) : escapeHtml(t.saveBtn)}
+            </button>
+          </div>
+          <a href="${escapeHtml(article.link)}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition-colors">
+            ${escapeHtml(t.readSource)} ↗
+          </a>
+        </div>
+      `;
+
+      openModal(article.source, html);
+
+      document.getElementById('modalTranslateBtn').addEventListener('click', () => {
+        document.getElementById('modalTranslatedBox').classList.toggle('hidden');
+      });
+      document.getElementById('modalSaveBtn').addEventListener('click', () => {
+        toggleSave(article.id);
+        openArticleModal(article.id);
+      });
+    }
+
+    function toggleSave(id) {
+      const t = I18N[state.lang];
+      if (state.savedIds.has(id)) {
+        state.savedIds.delete(id);
+        showToast(t.savedToastRem);
+      } else {
+        state.savedIds.add(id);
+        showToast(t.savedToastAdd);
+      }
+      localStorage.setItem(KEYS.SAVED, JSON.stringify([...state.savedIds]));
+      renderMain();
+    }
+
+    function detectCatFromRow(catStr = '', titleStr = '') {
+      const s = `${catStr} ${titleStr}`.toLowerCase();
+      if (/hajnówk|podlas|białowież|żubr|zubr/.test(s)) return 'hajnowka';
+      if (/akwar|biotop|ryb/.test(s)) return 'akwarystyka';
+      if (/wesseling|nrw|köln|koloni|bonn|rhein|niemc/.test(s)) return 'nrw';
+      if (/sport|piłka|liga|bundes|ekstraklas/.test(s)) return 'sport';
+      if (/pasj|przyrod|natur|lis|ogród|książ/.test(s)) return 'pasje';
+      return 'swiat';
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], nx = text[i + 1];
+        if (ch === '"' && inQ && nx === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQ = !inQ;
+        else if (ch === ',' && !inQ) { row.push(cell.trim()); cell = ''; }
+        else if ((ch === '\n' || (ch === '\r' && nx === '\n')) && !inQ) {
+          if (ch === '\r') i++;
+          row.push(cell.trim());
+          if (row.some(Boolean)) rows.push(row);
+          row = []; cell = '';
+        } else cell += ch;
+      }
+      if (cell || row.length) {
+        row.push(cell.trim());
+        if (row.some(Boolean)) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadCsv(url, silent = false) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const rows = parseCSV(text);
+        if (rows.length < 2) throw new Error('Pusty plik CSV');
+        const h = rows[0].map(x => x.toLowerCase());
+        const idx = (arr) => { for (const k of arr) { const i = h.findIndex(x => x.includes(k)); if (i !== -1) return i; } return -1; };
+        const iN = idx(['name','tytuł','title']);
+        const iO = idx(['opis','desc','summary']);
+        const iL = idx(['link','url']);
+        const iI = idx(['zdjęc','zdjec','image','photo']);
+        const iD = idx(['date','data']);
+        const iS = idx(['źródł','zrodl','source']);
+        const iC = idx(['kategor','cat']);
+
+        const parsed = rows.slice(1).map((cols, k) => {
+          const title = (iN >= 0 ? cols[iN] : cols[0]) || 'Bez tytułu';
+          const rawCat = (iC >= 0 ? cols[iC] : '') || 'Świat';
+          const catKey = detectCatFromRow(rawCat, title);
+          let img = (iI >= 0 ? cols[iI] : '') || '';
+          const m = img.match(/https?:\/\/[^\s)]+/);
+          if (m) img = m[0];
+          return {
+            id: 'csv_' + k,
+            title,
+            summary: (iO >= 0 ? cols[iO] : '') || '',
+            link: (iL >= 0 ? cols[iL] : '') || '#',
+            image: img || 'https://placehold.co/800x480/1A2B4C/F8F5EE?text=NoraDesk',
+            time: (iD >= 0 ? cols[iD] : '') || 'Dzisiaj',
+            source: (iS >= 0 ? cols[iS] : '') || 'NoraDesk',
+            badge: rawCat.toUpperCase(),
+            catKey,
+            icon: catKey === 'hajnowka' ? '🦬' : (catKey === 'akwarystyka' || catKey === 'pasje' ? '🦊' : '')
+          };
+        }).filter(a => a.title);
+
+        if (!parsed.length) throw new Error('Brak wierszy');
+        state.articles = parsed;
+        state.isLive = true;
+        localStorage.setItem(KEYS.CSV, url);
+        if (!silent) showToast(`Wczytano ${parsed.length} artykuł(ów)!`);
+        renderMain();
+      } catch (err) {
+        if (!silent) showToast('Błąd pobierania CSV. Sprawdź link.');
+        console.error(err);
+      }
+    }
+
+    function getAiAnswer(topic) {
+      const lower = topic.toLowerCase();
+      if (lower.includes('hajnówk') || lower.includes('hajnowk') || lower.includes('białowież') || lower.includes('podlas')) {
+        return `<p><strong>🦬 Hajnówka i Puszcza Białowieska:</strong></p>
+        <p>• Region planuje nowe ścieżki edukacyjne i wydarzenia rodzinne w okolicach Hajnówki i Białowieży.</p>
+        <p>• Zimą stada żubrów chętniej wychodzą na polany — leśnicy przypominają o spokojnym dystansie.</p>`;
+      }
+      if (lower.includes('akwaryst') || lower.includes('aquarist') || lower.includes('akwar')) {
+        return `<p><strong>🦊 Akwarystyka i pasje:</strong></p>
+        <p>• Nowy poradnik krok po kroku pokazuje, jak założyć pierwsze domowe akwarium biotopowe.</p>
+        <p>• Najważniejsze to naturalne podłoże, korzenie, spokojna obsada oraz stabilna filtracja.</p>`;
+      }
+      if (lower.includes('nrw') || lower.includes('wesseling') || lower.includes('köln') || lower.includes('bonn')) {
+        return `<p><strong>📍 Region NRW (Wesseling / Köln / Bonn):</strong></p>
+        <p>• Otwarto odnowione odcinki tras rowerowych i spacerowych wzdłuż Renu między Wesseling, Bonn i południową Kolonią.</p>`;
+      }
+      return `<p><strong>🦉 Poranny skrót Nora AI:</strong></p>
+      <p>Masz obecnie <strong>${state.articles.length}</strong> artykułów z kategorii regionalnych (Podlasie 🦬, NRW), świata, sportu oraz pasji (akwarystyka i przyroda 🦊). Zapytaj mnie o konkretny temat!</p>`;
+    }
+
+    /*************************************************************************
+     * 6. RENDEROWANIE INTERFEJSU
+     *************************************************************************/
+    function renderHeader() {
+      const t = I18N[state.lang];
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+
+      const catKeys = ['all', 'hajnowka', 'akwarystyka', 'swiat', 'sport', 'pasje'];
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = catKeys.map(k => {
+        const active = state.activeNav === 'news' && state.activeCat === k;
+        return `<button data-cat="${k}" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-all ${
+          active
+            ? 'bg-terracotta text-white shadow-sm'
+            : 'text-white/85 hover:text-white hover:bg-white/10'
+        }">${escapeHtml(t.cats[k])}</button>`;
+      }).join('');
+
+      nav.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNav = 'news';
+          state.activeCat = btn.dataset.cat;
+          renderAll();
+        });
+      });
+    }
+
+    function renderBottomNav() {
+      const t = I18N[state.lang];
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const key = btn.dataset.nav;
+        const active = state.activeNav === key;
+        btn.querySelector('.nav-label').textContent = t.nav[key];
+        btn.className = `nav-item flex flex-col items-center justify-center gap-1 transition-colors ${
+          active ? 'text-terracotta' : 'text-white/65 hover:text-white'
+        }`;
+      });
+    }
+
+    function buildFeaturedCard(article) {
+      const isSaved = state.savedIds.has(article.id);
+      const fallback = 'https://placehold.co/800x480/1A2B4C/F8F5EE?text=NoraDesk';
+      return `
+        <article class="bg-white rounded-2xl overflow-hidden shadow-[0_6px_22px_rgba(26,43,76,0.08)] border border-navy/5 animate-fade-up">
+          <div class="relative">
+            <button data-open-id="${escapeHtml(article.id)}" class="open-article-btn block w-full text-left">
+              <img
+                src="${escapeHtml(article.image)}"
+                alt="${escapeHtml(article.title)}"
+                onerror="this.onerror=null;this.src='${fallback}';"
+                class="w-full h-48 object-cover"
+              />
+            </button>
+            <span class="absolute left-3.5 -bottom-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold tracking-wide uppercase shadow-sm">
+              ${escapeHtml(article.badge)} ${article.icon ? `<span>${article.icon}</span>` : ''}
+            </span>
+          </div>
+          <div class="px-4 pt-4 pb-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <button data-open-id="${escapeHtml(article.id)}" class="open-article-btn block text-left flex-1">
+                <h2 class="text-[17px] font-bold text-navy leading-snug hover:text-terracotta transition-colors">
+                  ${escapeHtml(article.title)}
+                </h2>
+              </button>
+              <button data-save-id="${escapeHtml(article.id)}" class="save-btn shrink-0 p-1 rounded-lg ${isSaved ? 'text-terracotta' : 'text-navy/35 hover:text-terracotta'}" aria-label="Zapisz">
+                <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+              </button>
+            </div>
+            <p class="text-[12px] text-navy/55 font-medium mt-2">
+              ${escapeHtml(article.source)} • ${escapeHtml(article.time)}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildHorizontalCard(article) {
+      const isSaved = state.savedIds.has(article.id);
+      const fallback = 'https://placehold.co/300x300/1A2B4C/F8F5EE?text=Nora';
+      return `
+        <article class="bg-white rounded-2xl p-3 shadow-[0_4px_16px_rgba(26,43,76,0.06)] border border-navy/5 flex gap-3 items-start animate-fade-up">
+          <button data-open-id="${escapeHtml(article.id)}" class="open-article-btn shrink-0">
+            <img
+              src="${escapeHtml(article.image)}"
+              alt="${escapeHtml(article.title)}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+              class="w-24 h-24 rounded-xl object-cover"
+            />
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-1.5 mb-1.5">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-terracotta text-white text-[9.5px] font-bold tracking-wide uppercase truncate max-w-[180px]">
+                ${escapeHtml(article.badge)} ${article.icon ? `<span>${article.icon}</span>` : ''}
+              </span>
+              <button data-save-id="${escapeHtml(article.id)}" class="save-btn shrink-0 ${isSaved ? 'text-terracotta' : 'text-navy/30 hover:text-terracotta'}" aria-label="Zapisz">
+                <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+              </button>
+            </div>
+            <button data-open-id="${escapeHtml(article.id)}" class="open-article-btn block text-left w-full">
+              <h3 class="text-[14px] font-bold text-navy leading-snug line-clamp-3 hover:text-terracotta transition-colors">
+                ${escapeHtml(article.title)}
+              </h3>
+            </button>
+            <p class="text-[11px] text-navy/55 font-medium mt-1.5 truncate">
+              ${escapeHtml(article.source)} • ${escapeHtml(article.time)}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderNoraAiCard(t) {
+      return `
+        <section class="nora-ai-card rounded-2xl p-3.5 shadow-sm animate-fade-up">
+          <div class="flex items-start gap-3">
+            ${NORA_AI_IMG}
+            <div class="flex-1 min-w-0">
+              <h2 class="text-[14.5px] font-bold text-navy leading-tight">${escapeHtml(t.aiCardTitle)}</h2>
+              <p class="text-[12.5px] text-navy/80 leading-snug mt-1">${escapeHtml(t.aiCardText)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button data-ai-prompt="${escapeHtml(t.aiBtn1)}" class="ai-quick-btn inline-flex items-center gap-1.5 bg-white hover:bg-cream px-3 py-1.5 rounded-full text-[11.5px] font-semibold text-navy shadow-sm border border-navy/10 transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
+              <span>${escapeHtml(t.aiBtn1)}</span>
+            </button>
+            <button data-ai-prompt="${escapeHtml(t.aiBtn2)}" class="ai-quick-btn inline-flex items-center gap-1.5 bg-white hover:bg-cream px-3 py-1.5 rounded-full text-[11.5px] font-semibold text-navy shadow-sm border border-navy/10 transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
+              <span>${escapeHtml(t.aiBtn2)}</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      const t = I18N[state.lang];
+      const q = state.search.trim().toLowerCase();
+
+      const filterByQuery = (arr) => !q ? arr : arr.filter(a =>
+        `${a.title} ${a.badge} ${a.source} ${a.summary}`.toLowerCase().includes(q)
+      );
+
+      // 1. ZAKŁADKA WIADOMOŚCI
+      if (state.activeNav === 'news') {
+        let list = state.activeCat === 'all'
+          ? state.articles
+          : state.articles.filter(a => a.catKey === state.activeCat);
+        list = filterByQuery(list);
+
+        if (list.length === 0) {
+          main.innerHTML = `${renderNoraAiCard(t)}
+            <div class="bg-white rounded-2xl p-8 text-center border border-navy/5 shadow-sm">
+              <div class="text-4xl mb-2">🦉</div>
+              <h3 class="font-bold text-navy">${escapeHtml(t.emptyFilterTitle)}</h3>
+              <p class="text-xs text-navy/60 mt-1">${escapeHtml(t.emptyFilterDesc)}</p>
+            </div>`;
+        } else {
+          const [first, ...rest] = list;
+          main.innerHTML = `
+            ${renderNoraAiCard(t)}
+            ${buildFeaturedCard(first)}
+            <div class="space-y-3">
+              ${rest.map(buildHorizontalCard).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // 2. ZAKŁADKA REGIONY
+      else if (state.activeNav === 'regions') {
+        let list = state.articles.filter(a => a.catKey === 'hajnowka' || a.catKey === 'nrw');
+        if (state.regionFilter !== 'all') {
+          list = list.filter(a => a.catKey === state.regionFilter);
+        }
+        list = filterByQuery(list);
+        main.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-navy/5 shadow-sm space-y-3 animate-fade-up">
+            <div>
+              <h2 class="text-lg font-bold text-navy">${escapeHtml(t.regionsTitle)}</h2>
+              <p class="text-xs text-navy/65 mt-0.5">${escapeHtml(t.regionsSub)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-reg="all" class="reg-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${state.regionFilter === 'all' ? 'bg-terracotta text-white' : 'bg-cream text-navy border border-navy/10'}">${escapeHtml(t.regionAll)}</button>
+              <button data-reg="hajnowka" class="reg-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${state.regionFilter === 'hajnowka' ? 'bg-terracotta text-white' : 'bg-cream text-navy border border-navy/10'}">${escapeHtml(t.regionPl)}</button>
+              <button data-reg="nrw" class="reg-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${state.regionFilter === 'nrw' ? 'bg-terracotta text-white' : 'bg-cream text-navy border border-navy/10'}">${escapeHtml(t.regionDe)}</button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${list.length ? list.map(buildHorizontalCard).join('') : `<p class="text-center text-sm text-navy/60 py-6">${escapeHtml(t.emptyFilterTitle)}</p>`}
+          </div>
+        `;
+        main.querySelectorAll('.reg-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.regionFilter = btn.dataset.reg;
+            renderMain();
+          });
+        });
+      }
+
+      // 3. ZAKŁADKA NORA AI
+      else if (state.activeNav === 'ai') {
+        main.innerHTML = `
+          <div class="nora-ai-card rounded-2xl p-4 shadow-sm flex items-center gap-3 animate-fade-up">
+            ${NORA_AI_IMG}
+            <div>
+              <h2 class="text-base font-bold text-navy">${escapeHtml(t.aiPageTitle)}</h2>
+              <p class="text-xs text-navy/75 mt-0.5">${escapeHtml(t.aiPageSub)}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button data-chat-q="${escapeHtml(t.aiBtn1)}" class="ai-chat-chip bg-white px-3 py-1.5 rounded-full text-xs font-semibold text-navy shadow-sm border border-navy/10 hover:bg-cream">• ${escapeHtml(t.aiBtn1)}</button>
+            <button data-chat-q="${escapeHtml(t.aiBtn2)}" class="ai-chat-chip bg-white px-3 py-1.5 rounded-full text-xs font-semibold text-navy shadow-sm border border-navy/10 hover:bg-cream">• ${escapeHtml(t.aiBtn2)}</button>
+            <button data-chat-q="Co nowego w NRW?" class="ai-chat-chip bg-white px-3 py-1.5 rounded-full text-xs font-semibold text-navy shadow-sm border border-navy/10 hover:bg-cream">• Co nowego w NRW?</button>
+          </div>
+
+          <div id="aiChatLog" class="space-y-2.5">
+            ${state.aiMessages.map(m => `
+              <div class="flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed shadow-sm ${
+                  m.from === 'user'
+                    ? 'bg-navy text-white rounded-br-sm'
+                    : 'bg-white text-navy border border-navy/10 rounded-bl-sm'
+                }">${m.html ? m.html : escapeHtml(m.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <form id="aiChatForm" class="flex gap-2 pt-2">
+            <input id="aiChatInput" type="text" placeholder="${escapeHtml(t.aiInputPlaceholder)}" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">${escapeHtml(t.aiSend)}</button>
+          </form>
+        `;
+
+        main.querySelectorAll('.ai-chat-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qText = btn.dataset.chatQ;
+            state.aiMessages.push({ from: 'user', text: qText });
+            state.aiMessages.push({ from: 'ai', html: getAiAnswer(qText) });
+            renderMain();
+          });
+        });
+
+        document.getElementById('aiChatForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('aiChatInput');
+          const val = input.value.trim();
+          if (!val) return;
+          state.aiMessages.push({ from: 'user', text: val });
+          state.aiMessages.push({ from: 'ai', html: getAiAnswer(val) });
+          renderMain();
+        });
+      }
+
+      // 4. ZAKŁADKA ZAPISANE
+      else if (state.activeNav === 'saved') {
+        const list = filterByQuery(state.articles.filter(a => state.savedIds.has(a.id)));
+        main.innerHTML = list.length
+          ? `<div class="space-y-3">${list.map(buildHorizontalCard).join('')}</div>`
+          : `<div class="bg-white rounded-2xl p-8 text-center border border-navy/5 shadow-sm mt-4 animate-fade-up">
+              <div class="text-4xl mb-2">🔖</div>
+              <h3 class="font-bold text-navy">${escapeHtml(t.emptySavedTitle)}</h3>
+              <p class="text-xs text-navy/60 mt-1">${escapeHtml(t.emptySavedDesc)}</p>
+            </div>`;
+      }
+
+      // 5. ZAKŁADKA USTAWIENIA
+      else if (state.activeNav === 'settings') {
+        const savedUrl = localStorage.getItem(KEYS.CSV) || '';
+        main.innerHTML = `
+          <div class="space-y-4 animate-fade-up">
+            <h2 class="text-xl font-bold text-navy px-1">${escapeHtml(t.settingsTitle)}</h2>
+
+            <!-- Wybór języka -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-navy/5 space-y-3">
+              <h3 class="text-sm font-bold text-navy">${escapeHtml(t.settingsLangTitle)}</h3>
+              <div class="grid grid-cols-3 gap-2">
+                ${['pl','de','en'].map(l => `
+                  <button data-set-lang="${l}" class="set-lang-btn py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                    state.lang === l
+                      ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                      : 'bg-cream text-navy border-navy/10 hover:bg-cream-warm'
+                  }">${l === 'pl' ? '🇵🇱 Polski' : l === 'de' ? '🇩🇪 Deutsch' : '🇬🇧 English'}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Arkusz Google CSV -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-navy/5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-navy">${escapeHtml(t.settingsSheetTitle)}</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${state.isLive ? 'bg-emerald-100 text-emerald-700' : 'bg-cream-warm text-navy/70'}">
+                  ${escapeHtml(state.isLive ? t.badgeLive : t.badgeDemo)}
+                </span>
+              </div>
+              <p class="text-xs text-navy/70 leading-relaxed">${escapeHtml(t.settingsSheetDesc)}</p>
+              <input id="settingsCsvInput" type="url" value="${escapeHtml(savedUrl)}" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-navy/15 text-xs text-navy focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <div class="flex flex-col gap-2">
+                <button id="saveCsvSettingsBtn" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition-colors">${escapeHtml(t.settingsSaveBtn)}</button>
+                <button id="restoreDemoBtn" class="w-full py-2 rounded-xl border border-navy/15 text-navy text-xs font-semibold hover:bg-cream transition-colors">${escapeHtml(t.settingsDemoBtn)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        main.querySelectorAll('.set-lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.lang = btn.dataset.setLang;
+            localStorage.setItem(KEYS.LANG, state.lang);
+            renderAll();
+          });
+        });
+
+        document.getElementById('saveCsvSettingsBtn').addEventListener('click', () => {
+          const url = document.getElementById('settingsCsvInput').value.trim();
+          if (!url.startsWith('https://')) {
+            showToast('Podaj poprawny link https://...');
+            return;
+          }
+          loadCsv(url, false);
+        });
+
+        document.getElementById('restoreDemoBtn').addEventListener('click', () => {
+          localStorage.removeItem(KEYS.CSV);
+          state.articles = [...DEMO_ARTICLES];
+          state.isLive = false;
+          showToast(t.settingsDemoBtn + ' ✓');
+          renderMain();
+        });
+      }
+
+      // Podpięcie przycisków w aktualnym widoku
+      main.querySelectorAll('.save-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleSave(btn.dataset.saveId));
+      });
+      main.querySelectorAll('.open-article-btn').forEach(btn => {
+        btn.addEventListener('click', () => openArticleModal(btn.dataset.openId));
+      });
+      main.querySelectorAll('.ai-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prompt = btn.dataset.aiPrompt;
+          state.aiMessages.push({ from: 'user', text: prompt });
+          state.aiMessages.push({ from: 'ai', html: getAiAnswer(prompt) });
+          state.activeNav = 'ai';
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderMain();
+      renderBottomNav();
+    }
+
+    /*************************************************************************
+     * 7. ZDARZENIA GLOBALNE I START
+     *************************************************************************/
+    document.getElementById('brandBtn').addEventListener('click', () => {
+      state.activeNav = 'news';
+      state.activeCat = 'all';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    });
+
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      state.searchOpen = !state.searchOpen;
+      document.getElementById('searchBarWrap').classList.toggle('hidden', !state.searchOpen);
+      if (state.searchOpen) document.getElementById('searchInput').focus();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      renderMain();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderMain();
+    });
+
+    document.getElementById('profileBtn').addEventListener('click', () => {
+      state.activeNav = 'settings';
+      renderAll();
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeNav = btn.dataset.nav;
+        renderAll();
+      });
+    });
+
+    document.getElementById('closeInfoModalBtn').addEventListener('click', closeModal);
+    document.getElementById('okInfoModalBtn').addEventListener('click', closeModal);
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') closeModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      const savedCsv = localStorage.getItem(KEYS.CSV);
+      if (savedCsv) loadCsv(savedCsv, true);
+    });
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="9e067855-ada0-4bb2-b0c1-22fdf70932eb" data-app-host="app.netlify.com" data-account-tier="free"></script>
